@@ -1,0 +1,687 @@
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0F2545;
+  --navy-mid: #1A3A6B;
+  --blue-acero: #1E90D4;
+  --verde: #3DB84A;
+  --offwhite: #F8F9FC;
+  --arena: #C8C2B4;
+  --font: 'Montserrat', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font); background: var(--offwhite); }
+.page { width: 100%; background: var(--offwhite); }
+
+/* HERO */
+.hero {
+  background: var(--navy);
+  padding: 56px 40px 48px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 280px; height: 280px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(30,144,212,0.18);
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; right: 60px;
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(30,144,212,0.10);
+}
+.hero-pill {
+  display: inline-block;
+  background: rgba(30,144,212,0.15);
+  color: var(--blue-acero);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 40px;
+  border: 1px solid rgba(30,144,212,0.3);
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-family: var(--font);
+  font-size: 32px;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.15;
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 1;
+}
+.hero h1 span { color: var(--blue-acero); }
+.hero-sub {
+  font-size: 14px;
+  color: var(--arena);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.6;
+  max-width: 520px;
+  position: relative;
+  z-index: 1;
+}
+.dare-dots {
+  display: flex;
+  gap: 8px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+.dare-dot {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  padding: 6px 16px;
+  border-radius: 40px;
+}
+.dare-dot.active { background: var(--blue-acero); border-color: var(--blue-acero); }
+a.dare-dot { text-decoration: none; cursor: pointer; transition: background 0.2s, border-color 0.2s; }
+a.dare-dot:hover { background: rgba(30,144,212,0.25); border-color: var(--blue-acero); }
+
+/* INTRO STATEMENT */
+.statement {
+  padding: 40px 40px 32px;
+  background: #fff;
+  border-bottom: 1px solid rgba(15,37,69,0.08);
+}
+.statement-inner {
+  border-left: 3px solid var(--blue-acero);
+  padding-left: 20px;
+}
+.statement p {
+  font-size: 15px;
+  color: var(--navy);
+  font-weight: 400;
+  line-height: 1.75;
+}
+.statement p strong {
+  font-weight: 700;
+  color: var(--navy);
+}
+
+/* SECTION HEADER */
+.section-header {
+  padding: 36px 40px 4px;
+}
+.section-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--blue-acero);
+  margin-bottom: 6px;
+}
+.section-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+/* SEGMENTOS */
+.segments {
+  padding: 20px 40px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.segment-card {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid rgba(15,37,69,0.09);
+  overflow: hidden;
+}
+.segment-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid rgba(15,37,69,0.07);
+  cursor: pointer;
+  user-select: none;
+}
+.segment-icon {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.segment-icon.blue { background: rgba(30,144,212,0.1); }
+.segment-icon.navy { background: rgba(15,37,69,0.1); }
+.segment-icon.green { background: rgba(61,184,74,0.1); }
+
+.segment-label-area { flex: 1; }
+.segment-phase {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--arena);
+  margin-bottom: 3px;
+}
+.segment-name {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--navy);
+}
+.segment-tagline {
+  font-size: 12px;
+  color: #555;
+  font-weight: 400;
+  margin-top: 2px;
+}
+.chevron {
+  font-size: 18px;
+  color: var(--arena);
+  transition: transform 0.25s;
+  line-height: 1;
+}
+.segment-card.open .chevron { transform: rotate(180deg); }
+.segment-body { display: none; padding: 0 24px 24px; }
+.segment-card.open .segment-body { display: block; }
+
+/* PRODUCTO */
+.product-section-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--blue-acero);
+  padding: 16px 0 10px;
+  border-bottom: 1px solid rgba(15,37,69,0.07);
+  margin-bottom: 14px;
+}
+.product-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+.product-card {
+  background: var(--offwhite);
+  border-radius: 8px;
+  border: 1px solid rgba(15,37,69,0.08);
+  padding: 16px 18px;
+  border-left: 3px solid var(--blue-acero);
+}
+.product-card.green-accent { border-left-color: var(--verde); }
+.product-card.navy-accent { border-left-color: var(--navy-mid); }
+.product-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+.product-format {
+  font-size: 11px;
+  color: var(--blue-acero);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 8px;
+}
+.product-transform {
+  font-size: 12px;
+  color: #444;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+.product-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tag {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: rgba(15,37,69,0.07);
+  color: var(--navy-mid);
+}
+.tag.blue { background: rgba(30,144,212,0.1); color: #1060a0; }
+.tag.green { background: rgba(61,184,74,0.1); color: #1a6b27; }
+
+/* DOLOR/RESULTADO */
+.dr-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+.dr-box {
+  background: var(--offwhite);
+  border-radius: 8px;
+  padding: 12px 14px;
+  border: 1px solid rgba(15,37,69,0.08);
+}
+.dr-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.dr-label.dolor { color: #c0392b; }
+.dr-label.resultado { color: var(--verde); }
+.dr-text {
+  font-size: 11.5px;
+  color: var(--navy);
+  line-height: 1.55;
+}
+
+/* METODOLOGIA */
+.method-section {
+  padding: 24px 40px 32px;
+  background: var(--navy);
+  margin: 8px 0 0;
+}
+.method-title-area { margin-bottom: 24px; }
+.method-title-area .section-label { color: rgba(30,144,212,0.9); }
+.method-title-area .section-title { color: #fff; }
+.etapas {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.etapa-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  padding: 16px 14px;
+  border-top: 2px solid var(--blue-acero);
+}
+.etapa-card:nth-child(2) { border-top-color: #5bc4f0; }
+.etapa-card:nth-child(3) { border-top-color: var(--verde); }
+.etapa-card:nth-child(4) { border-top-color: #8adb93; }
+.etapa-num {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--blue-acero);
+  margin-bottom: 6px;
+}
+.etapa-card:nth-child(2) .etapa-num { color: #5bc4f0; }
+.etapa-card:nth-child(3) .etapa-num { color: var(--verde); }
+.etapa-card:nth-child(4) .etapa-num { color: #8adb93; }
+.etapa-name {
+  font-size: 14px;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 8px;
+}
+.etapa-desc {
+  font-size: 11px;
+  color: var(--arena);
+  line-height: 1.55;
+}
+
+/* CTA */
+.cta-section {
+  background: #fff;
+  padding: 32px 40px;
+  border-top: 1px solid rgba(15,37,69,0.08);
+}
+.cta-inner {
+  background: var(--navy);
+  border-radius: 12px;
+  padding: 28px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.cta-text h3 {
+  font-size: 17px;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 6px;
+}
+.cta-text p {
+  font-size: 12px;
+  color: var(--arena);
+  font-style: italic;
+}
+.cta-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn {
+  display: inline-block;
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 11px 22px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+}
+.btn-primary { background: var(--verde); color: #0d3311; }
+.btn-secondary { background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.2); }
+
+/* FOOTER */
+.footer {
+  padding: 16px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid rgba(15,37,69,0.08);
+}
+.footer-brand {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+.footer-contact {
+  font-size: 11px;
+  color: var(--arena);
+}
+
+@media (max-width: 600px) {
+  .hero { padding: 40px 20px 36px; }
+  .hero h1 { font-size: 24px; }
+  .statement, .section-header, .segments, .cta-section, .footer { padding-left: 20px; padding-right: 20px; }
+  .method-section { padding: 24px 20px 28px; }
+  .etapas { grid-template-columns: 1fr 1fr; }
+  .dr-row { grid-template-columns: 1fr; }
+  .cta-inner { flex-direction: column; align-items: flex-start; }
+  .segment-header { padding: 16px 16px 12px; }
+  .segment-body { padding: 0 16px 20px; }
+}
+</style>
+
+<div class="page">
+
+  <div class="hero">
+    <div class="hero-pill">Portafolio de Servicios</div>
+    <h1>Método <span>D·A·R·E™</span><br>Acompañamiento Estratégico</h1>
+    <p class="hero-sub">Ayudamos a empresarios a pasar de la operación reactiva a la autonomía estratégica, con método, criterio y herramientas prácticas.</p>
+    <div class="dare-dots">
+      <a class="dare-dot active" href="#seg1" onclick="openAndScroll('seg1')">D · Descubrir</a>
+      <a class="dare-dot" href="#seg2" onclick="openAndScroll('seg2')">A · Asumir</a>
+      <a class="dare-dot" href="#seg2" onclick="openAndScroll('seg2')">R · Realizar</a>
+      <a class="dare-dot" href="#seg3" onclick="openAndScroll('seg3')">E · Escalar</a>
+    </div>
+  </div>
+
+  <div class="statement">
+    <div class="statement-inner">
+      <p>Antes de hablar de soluciones, queremos entender en qué momento está tu empresa. <strong>Puede que tengas ventas pero no claridad sobre tus márgenes. Puede que tengas clientes pero no un sistema para seguirlos.</strong> Nuestro trabajo es acompañarte a ordenar esa realidad, convertirla en estructura y dejarte una empresa que pueda crecer sin depender de ti todo el tiempo.</p>
+    </div>
+  </div>
+
+  <div class="section-header">
+    <div class="section-label">¿A quién acompañamos?</div>
+    <div class="section-title">Tres momentos, tres rutas de trabajo</div>
+  </div>
+
+  <div class="segments">
+
+    <!-- SEGMENTO 1 -->
+    <div class="segment-card open" id="seg1">
+      <div class="segment-header" onclick="toggle('seg1')">
+        <div class="segment-icon blue">🌱</div>
+        <div class="segment-label-area">
+          <div class="segment-phase">Punto de partida</div>
+          <div class="segment-name">Persona Natural / Emprendedor</div>
+          <div class="segment-tagline">Tienes una idea o un talento. Necesitas estructura para convertirlo en negocio.</div>
+        </div>
+        <div class="chevron">▾</div>
+      </div>
+      <div class="segment-body">
+        <div class="dr-row">
+          <div class="dr-box">
+            <div class="dr-label dolor">Dónde estás</div>
+            <div class="dr-text">Tienes claridad sobre lo que sabes hacer, pero no sabes cómo monetizarlo con estructura ni con propósito sostenible.</div>
+          </div>
+          <div class="dr-box">
+            <div class="dr-label resultado">A dónde vas</div>
+            <div class="dr-text">Una idea de negocio validada, un propósito claro y la base para construir tu empresa con dirección real.</div>
+          </div>
+        </div>
+        <div class="product-section-title">Producto recomendado</div>
+        <div class="product-row">
+          <div class="product-card">
+            <div class="product-name">Taller Descubre tu Propósito</div>
+            <div class="product-format">Workshop Estratégico · Grupal o 1:1</div>
+            <div class="product-transform">Un taller intensivo para convertir tu talento o propósito en una idea de negocio clara, validada con el mercado y lista para construirse. Incluye ejercicios de los Pasos 1, 2 y 3 del Método D.A.R.E.</div>
+            <div class="product-tags">
+              <span class="tag blue">4 a 8 horas</span>
+              <span class="tag">Ejercicios guiados</span>
+              <span class="tag">Librillo de trabajo</span>
+              <span class="tag green">Entregable: claridad de negocio</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEGMENTO 2 -->
+    <div class="segment-card" id="seg2">
+      <div class="segment-header" onclick="toggle('seg2')">
+        <div class="segment-icon navy">🏢</div>
+        <div class="segment-label-area">
+          <div class="segment-phase">En construcción</div>
+          <div class="segment-name">Empresa Temprana</div>
+          <div class="segment-tagline">Tu negocio ya existe, pero necesita estructura, modelo y sistema para crecer.</div>
+        </div>
+        <div class="chevron">▾</div>
+      </div>
+      <div class="segment-body">
+        <div class="dr-row">
+          <div class="dr-box">
+            <div class="dr-label dolor">Dónde estás</div>
+            <div class="dr-text">Hay operación, hay ventas, pero todo depende de ti. No tienes claridad financiera ni un proceso comercial replicable.</div>
+          </div>
+          <div class="dr-box">
+            <div class="dr-label resultado">A dónde vas</div>
+            <div class="dr-text">Un modelo de negocio definido, un business plan básico, estructura legal, sistema comercial y métricas que guíen tus decisiones.</div>
+          </div>
+        </div>
+        <div class="product-section-title">Programa completo — Etapas Asumir + Realizar</div>
+        <div class="product-row">
+          <div class="product-card navy-accent">
+            <div class="product-name">Programa Estructura tu Empresa</div>
+            <div class="product-format">Acompañamiento estratégico · 8 semanas</div>
+            <div class="product-transform">Aplicación completa de las Etapas 2 y 3 del Método. Sesiones semanales de trabajo práctico con entregables reales: Canvas de negocio, Business Plan, modelo financiero, estructura legal, sistema comercial y KPIs operativos.</div>
+            <div class="product-tags">
+              <span class="tag blue">8 semanas</span>
+              <span class="tag">Sesiones 1:1 semanales</span>
+              <span class="tag green">Empresa lista para escalar</span>
+            </div>
+          </div>
+        </div>
+        <div class="product-section-title" style="margin-top:16px;">Talleres modulares (se pueden tomar por separado)</div>
+        <div class="product-row">
+          <div class="product-card">
+            <div class="product-name">Canvas de Modelo de Negocio</div>
+            <div class="product-format">Workshop · 1 sesión</div>
+            <div class="product-transform">Visión integral del negocio en una imagen: cliente, propuesta de valor, ingresos y canales. Entregable: Canvas en PDF.</div>
+            <div class="product-tags"><span class="tag blue">Paso 4</span><span class="tag">Grupal o 1:1</span></div>
+          </div>
+          <div class="product-card">
+            <div class="product-name">Business Plan Básico</div>
+            <div class="product-format">Workshop · 3 sesiones</div>
+            <div class="product-transform">Construcción guiada del plan: mercado, ingresos, acciones. De la idea a un plan accionable. Entregable: Word con estructura completa.</div>
+            <div class="product-tags"><span class="tag blue">Paso 5</span><span class="tag">Grupal o 1:1</span></div>
+          </div>
+          <div class="product-card">
+            <div class="product-name">Finanzas Básicas para Emprendedores</div>
+            <div class="product-format">Workshop + implementación · 3 sesiones</div>
+            <div class="product-transform">Teoría aplicada al negocio real: ingresos, costos, precios, márgenes y punto de equilibrio. Entregable: Excel financiero.</div>
+            <div class="product-tags"><span class="tag blue">Paso 6</span><span class="tag">Grupal o 1:1</span></div>
+          </div>
+          <div class="product-card">
+            <div class="product-name">Sistema Comercial</div>
+            <div class="product-format">Workshop · 1 sesión</div>
+            <div class="product-transform">Cliente ideal, oferta, embudo de ventas y script comercial. Convierte las ventas en un proceso replicable. Entregable: Embudo + CRM básico.</div>
+            <div class="product-tags"><span class="tag blue">Paso 8</span><span class="tag">Grupal o 1:1</span></div>
+          </div>
+          <div class="product-card">
+            <div class="product-name">Estructura Legal y Fiscal</div>
+            <div class="product-format">Workshop · 1 sesión</div>
+            <div class="product-transform">Tipo de empresa, régimen tributario y documentación mínima viable. Elimina riesgos legales y costos futuros. Entregable: Checklist legal.</div>
+            <div class="product-tags"><span class="tag blue">Paso 7</span><span class="tag">Grupal o 1:1</span></div>
+          </div>
+          <div class="product-card">
+            <div class="product-name">Enfoque Estratégico y KPIs</div>
+            <div class="product-format">Workshop · 1 sesión</div>
+            <div class="product-transform">Prioridades, ventaja competitiva, indicadores de decisión. De apagar incendios a liderar con foco. Entregable: Checklist + matriz de KPIs.</div>
+            <div class="product-tags"><span class="tag blue">Paso 9</span><span class="tag">Grupal o 1:1</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEGMENTO 3 -->
+    <div class="segment-card" id="seg3">
+      <div class="segment-header" onclick="toggle('seg3')">
+        <div class="segment-icon green">📈</div>
+        <div class="segment-label-area">
+          <div class="segment-phase">En escala</div>
+          <div class="segment-name">Empresa Consolidada</div>
+          <div class="segment-tagline">Tu negocio opera, pero quieres sistematizarlo, gobernarlo y maximizar su valor.</div>
+        </div>
+        <div class="chevron">▾</div>
+      </div>
+      <div class="segment-body">
+        <div class="dr-row">
+          <div class="dr-box">
+            <div class="dr-label dolor">Dónde estás</div>
+            <div class="dr-text">La empresa creció pero la estructura no escala al mismo ritmo. La operación sigue dependiendo del fundador. Falta gobernanza, sistema y visión de largo plazo.</div>
+          </div>
+          <div class="dr-box">
+            <div class="dr-label resultado">A dónde vas</div>
+            <div class="dr-text">Un modelo corporativo con gobierno claro, liderazgo evolutivo, sostenibilidad operativa y valor maximizado para crecer o transferir.</div>
+          </div>
+        </div>
+        <div class="product-section-title">Servicios para empresas en escala</div>
+        <div class="product-row">
+          <div class="product-card green-accent">
+            <div class="product-name">Diagnóstico Personalizado de Empresa</div>
+            <div class="product-format">Consultoría · 6 a 12 meses</div>
+            <div class="product-transform">Diagnóstico profundo seguido de acompañamiento estratégico a medida. Incluye entrevistas, análisis de las 7 dimensiones de madurez empresarial e informe de cierre. Consultoría especializada según las necesidades identificadas.</div>
+            <div class="product-tags">
+              <span class="tag blue">8 horas de diagnóstico</span>
+              <span class="tag">Informe estratégico</span>
+              <span class="tag green">A la medida</span>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-name">Gobierno Corporativo</div>
+            <div class="product-format">Mastermind de Formación · 4 semanas</div>
+            <div class="product-transform">Formación intensiva para tomar decisiones estratégicas con visión sistémica. Aspectos relevantes para ser competentes como miembros de juntas directivas y líderes organizacionales.</div>
+            <div class="product-tags">
+              <span class="tag blue">2 sesiones/semana</span>
+              <span class="tag">Virtual</span>
+              <span class="tag">Grupos</span>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-name">Liderazgo con Inteligencia Artificial</div>
+            <div class="product-format">Mastermind de Formación · 2 semanas</div>
+            <div class="product-transform">Liderazgo evolutivo y estratégico apoyado en herramientas de IA para maximizar valor. Para líderes que quieren tomar mejores decisiones con más información y menos fricción operativa.</div>
+            <div class="product-tags">
+              <span class="tag blue">2 sesiones/semana</span>
+              <span class="tag">Virtual</span>
+              <span class="tag green">Con IA aplicada</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- METODOLOGÍA -->
+  <div class="method-section">
+    <div class="method-title-area">
+      <div class="section-label">El método detrás de cada servicio</div>
+      <div class="section-title">Las 4 etapas del D·A·R·E™</div>
+    </div>
+    <div class="etapas">
+      <div class="etapa-card">
+        <div class="etapa-num">01 · Descubrir</div>
+        <div class="etapa-name">Propósito y Sueño</div>
+        <div class="etapa-desc">Claridad de propósito, sueño de negocio activado y validación de mercado. Pasos 1 al 3.</div>
+      </div>
+      <div class="etapa-card">
+        <div class="etapa-num">02 · Asumir</div>
+        <div class="etapa-name">Modelo y Plan</div>
+        <div class="etapa-desc">Canvas de negocio y business plan construidos. El empresario asume su rol de CEO. Pasos 4 y 5.</div>
+      </div>
+      <div class="etapa-card">
+        <div class="etapa-num">03 · Realizar</div>
+        <div class="etapa-name">Estructura y Acción</div>
+        <div class="etapa-desc">Validación financiera, legalidad, primera venta y enfoque estratégico. Pasos 6 al 9.</div>
+      </div>
+      <div class="etapa-card">
+        <div class="etapa-num">04 · Escalar</div>
+        <div class="etapa-name">Sostenibilidad y Valor</div>
+        <div class="etapa-desc">Sistemas replicables, autonomía operativa y maximización del valor del negocio. Pasos 10 y 11.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <div class="cta-inner">
+      <div class="cta-text">
+        <h3>¿En qué momento está tu empresa?</h3>
+        <p>Empezamos con un diagnóstico para entender tu realidad antes de proponer cualquier solución.</p>
+      </div>
+      <div class="cta-btns">
+        <button class="btn btn-primary" onclick="sendPrompt('Quiero saber qué servicio DARE aplica para mi empresa')">Identificar mi ruta ↗</button>
+        <button class="btn btn-secondary" onclick="sendPrompt('Cuéntame más sobre el diagnóstico DARE')">Ver el diagnóstico</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-brand">D·A·R·E™</div>
+    <div class="footer-contact">info@metododare.com</div>
+  </div>
+
+</div>
+
+<script>
+var segs = ['seg1','seg2','seg3'];
+
+function closeAll(except) {
+  segs.forEach(function(id) {
+    if (id !== except) document.getElementById(id).classList.remove('open');
+  });
+}
+
+function toggle(id) {
+  var card = document.getElementById(id);
+  var isOpen = card.classList.contains('open');
+  closeAll(id);
+  card.classList.toggle('open', !isOpen);
+}
+
+function openAndScroll(id) {
+  closeAll(id);
+  var card = document.getElementById(id);
+  card.classList.add('open');
+  setTimeout(function() {
+    card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 50);
+}
+</script>
